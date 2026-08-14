@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #17202d,
+            #080b10 70%
+        );
+
+    color: white;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.particle {
+
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: rgba(255,255,255,0.35);
+
+    border-radius: 50%;
+
+    animation:
+        floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+
+    from {
+        transform:
+            translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.logout-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.logout-card {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    padding: 55px 40px;
+
+    text-align: center;
+
+    background:
+        rgba(15, 20, 28, 0.92);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.55);
+
+    animation:
+        cardAppear 0.7s ease;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   FLAG
+========================= */
+
+.flag-icon {
+
+    font-size: 48px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.small-title {
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    color: #999;
+
+    margin-bottom: 18px;
+}
+
+h1 {
+
+    font-size: 42px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+h1 span {
+
+    color: #ff9933;
+}
+
+
+/* =========================
+   TRICOLOR
+========================= */
+
+.tricolor-line {
+
+    display: flex;
+
+    width: 160px;
+
+    height: 4px;
+
+    margin: 0 auto 30px;
+
+    border-radius: 5px;
+
+    overflow: hidden;
+}
+
+.tricolor-line span {
+
+    flex: 1;
+}
+
+.tricolor-line span:nth-child(1) {
+    background: #ff9933;
+}
+
+.tricolor-line span:nth-child(2) {
+    background: white;
+}
+
+.tricolor-line span:nth-child(3) {
+    background: #138808;
+}
+
+
+/* =========================
+   SUCCESS ICON
+========================= */
+
+.success-icon {
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #5fd35f;
+
+    color: #5fd35f;
+
+    font-size: 34px;
+
+    box-shadow:
+        0 0 25px rgba(95,211,95,0.25);
+}
+
+h2 {
+
+    font-size: 22px;
+
+    margin-bottom: 14px;
+}
+
+.message {
+
+    max-width: 390px;
+
+    margin: 0 auto 30px;
+
+    line-height: 1.7;
+
+    color: #a7a7a7;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+#loginButton {
+
+    border: none;
+
+    padding: 15px 28px;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff9933,
+            #ffb347
+        );
+
+    color: #111;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#loginButton:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 25px
+        rgba(255,153,51,0.3);
+}
+
+#loginButton span {
+
+    margin-left: 10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .logout-card {
+
+        padding: 40px 25px;
+    }
+
+    h1 {
+
+        font-size: 32px;
+    }
+
+}

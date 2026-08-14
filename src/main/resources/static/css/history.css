@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #030711;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: rgba(255,255,255,.7);
+
+    border-radius: 50%;
+
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+
+/* HEADER */
+
+.history-header {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 90px 20px 70px;
+}
+
+.date {
+    color: #aaa;
+
+    letter-spacing: 7px;
+
+    font-size: 13px;
+
+    margin-bottom: 35px;
+}
+
+.label {
+    color: #ff9933;
+
+    letter-spacing: 6px;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+.history-header h1 {
+    font-size: clamp(60px, 10vw, 130px);
+
+    line-height: .9;
+
+    font-weight: 900;
+}
+
+.history-header h1 span {
+    background: linear-gradient(
+        180deg,
+        #ff9933,
+        white 48%,
+        #138808
+    );
+
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.intro {
+    max-width: 650px;
+
+    margin: 35px auto 0;
+
+    color: #aaa;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+/* TIMELINE */
+
+.timeline {
+    position: relative;
+
+    width: min(1000px, 90%);
+
+    margin: auto;
+
+    padding: 40px 0 100px;
+}
+
+.timeline-line {
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        #ff9933,
+        white,
+        #138808
+    );
+}
+
+
+/* HISTORY CARDS */
+
+.history-card {
+    position: relative;
+
+    width: 45%;
+
+    margin-bottom: 100px;
+
+    padding: 30px;
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(10px);
+}
+
+.history-card.left {
+    margin-right: auto;
+}
+
+.history-card.right {
+    margin-left: auto;
+}
+
+.year {
+    font-size: 48px;
+
+    font-weight: 900;
+
+    color: #ff9933;
+
+    margin-bottom: 15px;
+}
+
+.card-content .small-label {
+    color: #aaa;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+}
+
+.card-content h2 {
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+.card-content p {
+    color: #aaa;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+}
+
+
+/* INDEPENDENCE */
+
+.history-card.independence {
+    border-color: rgba(19,136,8,.6);
+
+    box-shadow:
+        0 0 40px rgba(19,136,8,.12);
+}
+
+.history-card.independence .year {
+    color: #138808;
+}
+
+
+/* END */
+
+.history-ending {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 100px 20px 150px;
+}
+
+.history-ending > p {
+    color: #ff9933;
+
+    letter-spacing: 5px;
+
+    font-size: 12px;
+
+    margin-bottom: 25px;
+}
+
+.history-ending h2 {
+    font-size: clamp(45px, 7vw, 85px);
+
+    line-height: 1;
+}
+
+.history-ending h2 span {
+    background: linear-gradient(
+        90deg,
+        #ff9933,
+        white,
+        #138808
+    );
+
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.history-ending button {
+    margin-top: 40px;
+
+    padding: 17px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: #ff9933;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .timeline-line {
+        left: 15px;
+    }
+
+    .history-card,
+    .history-card.left,
+    .history-card.right {
+        width: calc(100% - 45px);
+
+        margin-left: 45px;
+
+        margin-right: 0;
+    }
+
+    .history-header {
+        padding-top: 60px;
+    }
+}

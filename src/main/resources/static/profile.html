@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | India 2026</title>
+
+    <link rel="stylesheet" href="css/profile.css">
+
+</head>
+
+<body>
+<audio
+    id="backgroundMusic"
+    src="/audio/india-song.mp3"
+    loop>
+</audio>
+<button
+    id="musicButton"
+    class="music-button"
+    onclick="toggleMusic()">
+
+    🎵
+
+</button>
+    <div class="particles" id="particles"></div>
+
+
+    <main class="profile-page">
+
+        <div class="profile-card">
+
+            <p class="small-title">
+                INDIA 2026 🇮🇳
+            </p>
+
+            <h1>
+                MY <span>PROFILE</span>
+            </h1>
+
+            <div class="tricolor-line">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+
+            <div class="profile-info">
+
+                <div class="info-box">
+                    <label>USERNAME</label>
+                    <p id="username">Loading...</p>
+                </div>
+
+                <div class="info-box">
+                    <label>EMAIL</label>
+                    <p id="email">Loading...</p>
+                </div>
+
+                <div class="info-box">
+                    <label>ROLE</label>
+                    <p id="role">Loading...</p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-actions">
+
+                <button onclick="goToHome()">
+                    HOME
+                </button>
+
+                <button onclick="logout()">
+                    LOGOUT
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1593 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =================================
+   RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #02050d;
+    color: white;
+    font-family: 'Montserrat', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   PARTICLES
+================================= */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 50px 20px;
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255, 153, 51, 0.16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 50% 75%,
+            rgba(19, 136, 8, 0.14),
+            transparent 30%
+        ),
+        #02050d;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 153, 51, 0.05);
+
+    filter: blur(100px);
+}
+
+.hero > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =================================
+   DATE
+================================= */
+
+.top-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 28px;
+
+    font-size: 13px;
+    letter-spacing: 7px;
+
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.top-date b {
+    color: #ff9933;
+    font-size: 15px;
+}
+
+
+/* =================================
+   INDIAN FLAG
+================================= */
+
+.flag-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 22px;
+
+    perspective: 1000px;
+
+    position: relative;
+    z-index: 3;
+}
+
+
+/* Complete flag */
+
+.flag {
+    width: 390px;
+    height: 260px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    transform-origin: left center;
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3);
+
+    filter:
+        drop-shadow(
+            0 20px 35px
+            rgba(255, 153, 51, 0.18)
+        );
+
+    animation:
+        flagWave
+        4s
+        ease-in-out
+        infinite;
+}
+
+
+/* Flag stripes */
+
+.flag-stripe {
+    width: 100%;
+    height: 33.333%;
+    flex-shrink: 0;
+}
+
+
+/* Saffron */
+
+.saffron {
+    background: #ff9933;
+}
+
+
+/* White */
+
+.white {
+    background: #ffffff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Green */
+
+.green {
+    background: #138808;
+}
+
+
+/* =================================
+   ASHOKA CHAKRA
+================================= */
+
+.chakra {
+    width: 70px;
+    height: 70px;
+
+    border: 4px solid #000080;
+    border-radius: 50%;
+
+    position: relative;
+
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #000080 0deg 2deg,
+            transparent 2deg 15deg
+        );
+}
+
+
+/* White inner circle makes spokes cleaner */
+
+.chakra::before {
+    content: "";
+
+    position: absolute;
+
+    width: 52px;
+    height: 52px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #000080 0deg 1.5deg,
+            transparent 1.5deg 15deg
+        );
+}
+
+
+/* Chakra center */
+
+.chakra-center {
+    position: absolute;
+
+    width: 11px;
+    height: 11px;
+
+    background: #000080;
+
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+}
+
+
+/* =================================
+   FLAG ANIMATION
+================================= */
+
+@keyframes flagWave {
+
+    0%,
+    100% {
+        transform:
+            perspective(800px)
+            rotateY(0deg)
+            skewY(0deg);
+    }
+
+    25% {
+        transform:
+            perspective(800px)
+            rotateY(4deg)
+            skewY(-0.5deg);
+    }
+
+    50% {
+        transform:
+            perspective(800px)
+            rotateY(-8deg)
+            skewY(1deg);
+    }
+
+    75% {
+        transform:
+            perspective(800px)
+            rotateY(3deg)
+            skewY(-0.5deg);
+    }
+}
+
+
+/* =================================
+   SMALL TITLE
+================================= */
+
+.small-title {
+    font-size: 12px;
+    letter-spacing: 7px;
+
+    color: #ff9933;
+
+    margin-bottom: 14px;
+}
+
+
+/* =================================
+   MAIN TITLE
+================================= */
+
+h1 {
+    font-size:
+        clamp(
+            70px,
+            11vw,
+            135px
+        );
+
+    line-height: 0.82;
+
+    letter-spacing: -6px;
+
+    font-weight: 800;
+}
+
+h1 span {
+    display: block;
+
+    color: white;
+
+    text-shadow:
+        0 0 40px
+        rgba(255, 255, 255, 0.08);
+}
+
+h1 strong {
+    display: block;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff9933 0%,
+            #ffffff 47%,
+            #138808 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =================================
+   SUBTITLE
+================================= */
+
+.subtitle {
+    margin-top: 30px;
+
+    font-size: 20px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.subtitle span {
+    color: white;
+}
+
+
+/* =================================
+   DIVIDER
+================================= */
+
+.divider {
+    width: 100px;
+    height: 2px;
+
+    margin: 28px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff9933,
+            white,
+            #138808
+        );
+}
+
+
+/* =================================
+   WELCOME
+================================= */
+
+.welcome-text {
+    font-size: 15px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    margin-bottom: 18px;
+}
+
+
+/* =================================
+   NAME BOX
+================================= */
+
+.name-box {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.name-box input {
+    width: 390px;
+
+    padding: 18px 25px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.3);
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(15px);
+
+    color: white;
+
+    outline: none;
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.name-box input:focus {
+    border-color: #ff9933;
+
+    box-shadow:
+        0 0 30px
+        rgba(255, 153, 51, 0.15);
+}
+
+.name-box input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.name-box button {
+    padding: 18px 30px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff8c1a,
+            #ffad4d
+        );
+
+    color: #111;
+
+    font-weight: 800;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.name-box button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(255, 153, 51, 0.3);
+}
+
+.name-box button span {
+    margin-left: 15px;
+    font-size: 20px;
+}
+
+
+/* =================================
+   HINT
+================================= */
+
+.hint {
+    margin-top: 18px;
+
+    font-size: 13px;
+
+    color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =================================
+   CELEBRATION
+================================= */
+
+.celebration {
+    min-height: 100vh;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    position: relative;
+    z-index: 2;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 153, 51, 0.12),
+            transparent 35%
+        ),
+        #02050d;
+}
+
+.celebration.show {
+    display: flex;
+
+    animation:
+        fadeIn
+        1.5s
+        ease;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+.celebration-content {
+    max-width: 850px;
+}
+
+.date-large {
+    font-size: 13px;
+
+    letter-spacing: 8px;
+
+    color: rgba(255, 255, 255, 0.5);
+
+    margin-bottom: 30px;
+}
+
+.greeting-small {
+    color: #ff9933;
+
+    letter-spacing: 5px;
+
+    font-size: 12px;
+}
+
+.celebration h2 {
+    font-size:
+        clamp(
+            50px,
+            9vw,
+            110px
+        );
+
+    line-height: 0.9;
+
+    margin-top: 20px;
+
+    letter-spacing: -5px;
+}
+
+.celebration h2 span {
+    background:
+        linear-gradient(
+            90deg,
+            #ff9933,
+            white,
+            #138808
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.name-display {
+    margin-top: 30px;
+
+    font-size:
+        clamp(
+            35px,
+            6vw,
+            65px
+        );
+
+    font-weight: 700;
+
+    letter-spacing: 5px;
+}
+
+
+/* =================================
+   TRICOLOR LINE
+================================= */
+
+.tricolor-line {
+    display: flex;
+
+    width: 200px;
+    height: 4px;
+
+    margin: 28px auto;
+}
+
+.tricolor-line span {
+    flex: 1;
+}
+
+.tricolor-line span:nth-child(1) {
+    background: #ff9933;
+}
+
+.tricolor-line span:nth-child(2) {
+    background: white;
+}
+
+.tricolor-line span:nth-child(3) {
+    background: #138808;
+}
+
+
+/* =================================
+   MESSAGE
+================================= */
+
+.message {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    line-height: 1.8;
+}
+
+
+/* =================================
+   JOURNEY BUTTON
+================================= */
+
+.journey-button {
+    margin-top: 35px;
+
+    padding: 16px 28px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff9933,
+            #ffb35c
+        );
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.journey-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(255, 153, 51, 0.25);
+}
+
+
+/* =================================
+   JOURNEY
+================================= */
+
+.journey {
+    min-height: 100vh;
+
+    padding: 120px 20px;
+
+    background: #050a14;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+.section-label {
+    color: #ff9933;
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+.journey h2 {
+    font-size:
+        clamp(
+            40px,
+            7vw,
+            80px
+        );
+
+    line-height: 1;
+
+    margin-bottom: 80px;
+}
+
+.journey h2 span:first-child {
+    color: #ff9933;
+}
+
+.journey h2 span:last-child {
+    color: #138808;
+}
+
+
+/* =================================
+   TIMELINE
+================================= */
+
+.timeline {
+    max-width: 800px;
+
+    margin: auto;
+
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background:
+        linear-gradient(
+            #ff9933,
+            white,
+            #138808
+        );
+}
+
+.timeline-item {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 70px;
+
+    position: relative;
+}
+
+.year {
+    width: 45%;
+
+    font-size: 38px;
+
+    font-weight: 800;
+
+    color: #ff9933;
+}
+
+.timeline-content {
+    width: 45%;
+
+    text-align: left;
+
+    padding: 25px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    background:
+        rgba(255, 255, 255, 0.03);
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(255, 153, 51, 0.3);
+}
+
+.timeline-content h3 {
+    margin-bottom: 10px;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.55);
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+.highlight .year {
+    color: white;
+}
+
+
+/* =================================
+   FINAL MESSAGE
+================================= */
+
+.final-message {
+    margin-top: 120px;
+
+    color: rgba(255, 255, 255, 0.6);
+
+    line-height: 2;
+}
+
+.final-message strong {
+    color: white;
+
+    font-size: 20px;
+}
+
+.jai-hind {
+    margin-top: 40px;
+
+    font-size:
+        clamp(
+            35px,
+            7vw,
+            70px
+        );
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff9933,
+            white,
+            #138808
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.made-for {
+    margin-top: 20px;
+
+    font-size: 12px;
+
+    color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding:
+            35px
+            15px;
+    }
+
+    .top-date {
+        gap: 8px;
+
+        letter-spacing: 4px;
+
+        font-size: 10px;
+    }
+
+
+    /* FLAG */
+
+    .flag {
+        width: 275px;
+        height: 183px;
+    }
+
+    .chakra {
+        width: 50px;
+        height: 50px;
+
+        border-width: 3px;
+    }
+
+    .chakra::before {
+        width: 37px;
+        height: 37px;
+    }
+
+    .chakra-center {
+        width: 8px;
+        height: 8px;
+    }
+
+
+    /* TITLE */
+
+    h1 {
+        font-size:
+            clamp(
+                60px,
+                18vw,
+                100px
+            );
+
+        letter-spacing: -4px;
+    }
+
+    .small-title {
+        letter-spacing: 4px;
+
+        font-size: 10px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+
+    /* INPUT */
+
+    .name-box {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .name-box input {
+        width: 90%;
+
+        max-width: 390px;
+    }
+
+    .name-box button {
+        width: 90%;
+
+        max-width: 390px;
+    }
+
+
+    /* CELEBRATION */
+
+    .celebration h2 {
+        letter-spacing: -3px;
+    }
+
+
+    /* TIMELINE */
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        display: block;
+
+        padding-left: 50px;
+
+        text-align: left;
+    }
+
+    .year {
+        width: auto;
+
+        margin-bottom: 15px;
+    }
+
+    .timeline-content {
+        width: 100%;
+    }
+
+    .journey {
+        padding-top: 80px;
+    }
+}
+
+
+/* =================================
+   VERY SMALL DEVICES
+================================= */
+
+@media (max-width: 400px) {
+
+    .flag {
+        width: 240px;
+        height: 160px;
+    }
+
+    .chakra {
+        width: 44px;
+        height: 44px;
+    }
+
+    h1 {
+        font-size: 58px;
+    }
+
+    .top-date {
+        letter-spacing: 2px;
+    }
+}
+
+/* =========================================
+   NEW INDIAN FLAG + POLE
+========================================= */
+    /* =========================================
+   NEW INDIAN FLAG + POLE
+========================================= */
+
+.flag-container {
+    width: 500px;
+    height: 310px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin: 10px auto 25px;
+}
+
+
+/* FLAG POLE */
+
+.flag-pole {
+    width: 470px;
+    height: 300px;
+    position: relative;
+}
+
+
+/* POLE SHAFT */
+
+.flag-pole::before {
+    content: "";
+    position: absolute;
+
+    left: 12px;
+    top: 18px;
+
+    width: 6px;
+    height: 285px;
+
+    background: linear-gradient(
+        to right,
+        #777,
+        #eeeeee,
+        #777
+    );
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,0.25);
+}
+
+
+/* GOLDEN BALL */
+
+.pole-top {
+    position: absolute;
+
+    left: 4px;
+    top: 0;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff2a0,
+            #f5b400 45%,
+            #9a6500 100%
+        );
+
+    z-index: 10;
+
+    box-shadow:
+        0 0 15px rgba(255,180,0,0.45);
+}
+
+
+/* FLAG */
+
+.india-flag {
+    position: absolute;
+
+    left: 18px;
+    top: 20px;
+
+    width: 440px;
+    height: 270px;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    transform-origin: left center;
+
+    border-radius: 0 3px 3px 0;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.35),
+        0 0 35px rgba(255,153,51,0.12);
+
+    animation: flagWave 4s ease-in-out infinite;
+}
+
+
+/* THREE STRIPES */
+
+.india-flag .flag-stripe {
+    width: 100%;
+    height: 33.333%;
+
+    flex-shrink: 0;
+}
+
+.india-flag .saffron {
+    background: #ff9933;
+}
+
+.india-flag .white {
+    background: #ffffff;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.india-flag .green {
+    background: #138808;
+}
+
+
+/* =========================================
+   ASHOKA CHAKRA
+========================================= */
+/* =========================================
+   ASHOKA CHAKRA - 24 SPOKES
+========================================= */
+
+/* =========================================
+   ASHOKA CHAKRA - PROPER 24 SPOKES
+========================================= */
+
+.chakra {
+    width: 86px;
+    height: 86px;
+
+    position: relative;
+
+    border: 4px solid #000080;
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+}
+
+
+/* INNER CIRCLE */
+
+.chakra::before {
+    display: none;
+}
+
+
+/* 24 SPOKES */
+
+.chakra .spoke {
+    display: block;
+
+    position: absolute;
+
+    width: 2px;
+    height: 34px;
+
+    left: 50%;
+    top: 50%;
+
+    background: #000080;
+
+    transform-origin: 50% 0%;
+
+    z-index: 3;
+}
+
+
+/* 24 × 15° */
+
+.chakra .s1  { transform: translateX(-50%) rotate(0deg); }
+.chakra .s2  { transform: translateX(-50%) rotate(15deg); }
+.chakra .s3  { transform: translateX(-50%) rotate(30deg); }
+.chakra .s4  { transform: translateX(-50%) rotate(45deg); }
+.chakra .s5  { transform: translateX(-50%) rotate(60deg); }
+.chakra .s6  { transform: translateX(-50%) rotate(75deg); }
+.chakra .s7  { transform: translateX(-50%) rotate(90deg); }
+.chakra .s8  { transform: translateX(-50%) rotate(105deg); }
+.chakra .s9  { transform: translateX(-50%) rotate(120deg); }
+.chakra .s10 { transform: translateX(-50%) rotate(135deg); }
+.chakra .s11 { transform: translateX(-50%) rotate(150deg); }
+.chakra .s12 { transform: translateX(-50%) rotate(165deg); }
+.chakra .s13 { transform: translateX(-50%) rotate(180deg); }
+.chakra .s14 { transform: translateX(-50%) rotate(195deg); }
+.chakra .s15 { transform: translateX(-50%) rotate(210deg); }
+.chakra .s16 { transform: translateX(-50%) rotate(225deg); }
+.chakra .s17 { transform: translateX(-50%) rotate(240deg); }
+.chakra .s18 { transform: translateX(-50%) rotate(255deg); }
+.chakra .s19 { transform: translateX(-50%) rotate(270deg); }
+.chakra .s20 { transform: translateX(-50%) rotate(285deg); }
+.chakra .s21 { transform: translateX(-50%) rotate(300deg); }
+.chakra .s22 { transform: translateX(-50%) rotate(315deg); }
+.chakra .s23 { transform: translateX(-50%) rotate(330deg); }
+.chakra .s24 { transform: translateX(-50%) rotate(345deg); }
+
+
+/* CENTER HUB */
+
+.chakra-center {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #000080;
+
+    border-radius: 50%;
+
+    z-index: 5;
+}
+
+
+/* NO OLD OVERLAY */
+
+.chakra::after {
+    display: none;
+}
+/* 24 SPOKES */
+
+.spoke {
+    display: none;
+}
+
+
+/* FLAG WAVE */
+
+@keyframes flagWave {
+
+    0% {
+        transform:
+            perspective(700px)
+            rotateY(0deg)
+            rotateZ(0deg);
+    }
+
+    50% {
+        transform:
+            perspective(700px)
+            rotateY(-3deg)
+            rotateZ(0.5deg);
+    }
+
+    100% {
+        transform:
+            perspective(700px)
+            rotateY(0deg)
+            rotateZ(0deg);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .flag-container {
+        width: 350px;
+        height: 245px;
+    }
+
+    .flag-pole {
+        width: 330px;
+        height: 235px;
+    }
+
+    .flag-pole::before {
+        height: 225px;
+    }
+
+    .india-flag {
+        width: 300px;
+        height: 190px;
+    }
+
+    .chakra {
+        width: 62px;
+        height: 62px;
+    }
+
+    .chakra::before {
+        width: 46px;
+        height: 46px;
+    }
+
+    .chakra::after {
+        width: 45px;
+        height: 45px;
+    }
+
+    .chakra-center {
+        width: 8px;
+        height: 8px;
+    }
+    /* =========================================
+   REAL INDIAN FLAG IMAGE
+========================================= */
+
+.flag-image-container {
+    width: 500px;
+    margin: 15px auto 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.india-flag-image {
+    width: 450px;
+    height: auto;
+
+    display: block;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 12px 25px rgba(255, 153, 51, 0.18));
+
+    animation: flagImageFloat 4s ease-in-out infinite;
+}
+
+@keyframes flagImageFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .flag-image-container {
+        width: 100%;
+        margin: 10px auto 25px;
+    }
+
+    .india-flag-image {
+        width: 85%;
+        max-width: 400px;
+    }
+}
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-button-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 50px;
+
+    padding-bottom: 60px;
+}
+
+
+.back-button {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 14px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.back-button span {
+
+    font-size: 18px;
+
+}
+
+
+.back-button:hover {
+
+    transform: translateY(-3px);
+
+    background: rgba(255, 153, 51, 0.12);
+
+    border-color: #ff9933;
+}
+/* =========================
+   PROFILE BUTTON
+========================= */
+
+.profile-button {
+
+    margin-top: 20px;
+
+    padding: 14px 32px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.profile-button span {
+
+    margin-left: 10px;
+
+    font-size: 18px;
+}
+
+
+.profile-button:hover {
+
+    background: rgba(255, 153, 51, 0.15);
+
+    border-color: #ff9933;
+
+    transform: translateY(-3px);
+}
+}
+}

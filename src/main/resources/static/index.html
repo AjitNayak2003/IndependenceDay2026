@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>India 2026 🇮🇳</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+ <audio
+    id="backgroundMusic"
+    src="/audio/india-song.mp3"
+    loop>
+</audio>
+
+<button
+    id="musicButton"
+    class="music-button"
+    onclick="toggleMusic()">
+
+    🎵
+
+</button>
+    
+    <!-- =========================
+         BACKGROUND PARTICLES
+    ========================== -->
+
+    <div
+        class="particles"
+        id="particles">
+    </div>
+
+
+
+    <!-- =========================
+         OPENING / HERO SECTION
+    ========================== -->
+
+    <section
+        class="hero"
+        id="hero">
+
+
+        <!-- DATE -->
+
+        <div class="top-date">
+            15 • AUGUST • 2026
+        </div>
+
+
+
+        <!-- =========================
+             INDIAN NATIONAL FLAG
+        ========================== -->
+
+        <div class="flag-image-container">
+
+            <img
+                src="images/indian-flag.png"
+                alt="Indian National Flag"
+                class="india-flag-image">
+
+        </div>
+
+
+
+        <!-- =========================
+             MAIN TITLE
+        ========================== -->
+
+        <p class="small-title">
+            A DIGITAL TRIBUTE TO INDIA
+        </p>
+
+
+        <h1>
+
+            <span>
+                INDIA
+            </span>
+
+            <strong>
+                2026
+            </strong>
+
+        </h1>
+
+
+
+        <!-- =========================
+             SUBTITLE
+        ========================== -->
+
+        <p class="subtitle">
+
+            Our Freedom.
+
+            <span>
+                Our History.
+            </span>
+
+            Our Future.
+
+        </p>
+
+
+
+        <!-- =========================
+             DIVIDER
+        ========================== -->
+
+        <div class="divider"></div>
+
+
+
+        <!-- =========================
+             WELCOME MESSAGE
+        ========================== -->
+
+        <p class="welcome-text">
+            Welcome back. Your journey continues here.
+        </p>
+
+
+
+        <!-- =========================
+             ENTER INDIA
+        ========================== -->
+
+        <div class="name-box">
+
+            <button
+                type="button"
+                onclick="startJourney()">
+
+                ENTER INDIA
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+        </div>
+
+
+
+        <p class="hint">
+            Your journey begins here 🇮🇳
+        </p>
+
+
+    </section>
+
+
+
+
+    <!-- =========================
+         PERSONALIZED CELEBRATION
+    ========================== -->
+
+    <section
+        class="celebration"
+        id="celebration">
+
+
+        <div class="celebration-content">
+
+
+            <!-- =========================
+                 DATE
+            ========================== -->
+
+            <p class="date-large">
+                15 AUGUST 2026
+            </p>
+
+
+
+            <!-- =========================
+                 GREETING
+            ========================== -->
+
+            <p class="greeting-small">
+                TO YOU, WITH PRIDE
+            </p>
+
+
+
+            <!-- =========================
+                 MAIN GREETING
+            ========================== -->
+
+            <h2>
+
+                HAPPY<br>
+
+                <span>
+                    INDEPENDENCE DAY
+                </span>
+
+            </h2>
+
+
+
+            <!-- =========================
+                 LOGGED-IN USERNAME
+            ========================== -->
+
+            <div
+                class="name-display"
+                id="nameDisplay">
+
+                Loading...
+
+            </div>
+
+
+
+            <!-- =========================
+                 TRICOLOR LINE
+            ========================== -->
+
+            <div class="tricolor-line">
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- =========================
+                 MESSAGE
+            ========================== -->
+
+            <p class="message">
+
+                This freedom was not simply given to us.
+
+                It was earned through courage, sacrifice
+                and an unbreakable dream.
+
+            </p>
+
+
+
+            <!-- =========================
+                 DISCOVER JOURNEY BUTTON
+            ========================== -->
+
+            <button
+                type="button"
+                class="journey-button"
+                onclick="showJourney()">
+
+                DISCOVER OUR JOURNEY
+
+                <span>
+                    ↓
+                </span>
+
+            </button>
+
+
+
+            <!-- =========================
+                 PROFILE BUTTON
+            ========================== -->
+
+            <button
+                type="button"
+                class="profile-button"
+                onclick="window.location.href='profile.html'">
+
+                PROFILE
+
+                <span>
+                    →
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+    <!-- =========================
+         HISTORY / FUTURE JOURNEY
+    ========================== -->
+
+    <section
+        class="journey"
+        id="journey">
+
+
+        <!-- =========================
+             SECTION TITLE
+        ========================== -->
+
+        <p class="section-label">
+            THE STORY OF A NATION
+        </p>
+
+
+
+        <h2>
+
+            FROM
+
+            <span>
+                FREEDOM
+            </span>
+
+            <br>
+
+            TO
+
+            <span>
+                THE FUTURE
+            </span>
+
+        </h2>
+
+
+
+        <!-- =========================
+             TIMELINE
+        ========================== -->
+
+        <div class="timeline">
+
+
+            <!-- =========================
+                 1857
+            ========================== -->
+
+            <div class="timeline-item">
+
+
+                <div class="year">
+                    1857
+                </div>
+
+
+                <div class="timeline-content">
+
+                    <h3>
+                        The Spark
+                    </h3>
+
+                    <p>
+
+                        The struggle for freedom
+                        began to take a powerful
+                        new form.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- =========================
+                 1942
+            ========================== -->
+
+            <div class="timeline-item">
+
+
+                <div class="year">
+                    1942
+                </div>
+
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Quit India
+                    </h3>
+
+                    <p>
+
+                        A nation united with one
+                        powerful demand —
+                        freedom.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- =========================
+                 1947
+            ========================== -->
+
+            <div
+                class="timeline-item highlight">
+
+
+                <div class="year">
+                    1947
+                </div>
+
+
+                <div class="timeline-content">
+
+                    <h3>
+                        15 August 🇮🇳
+                    </h3>
+
+                    <p>
+
+                        India awakened as an
+                        independent nation.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- =========================
+                 2047
+            ========================== -->
+
+            <div
+                class="timeline-item future">
+
+
+                <div class="year">
+                    2047
+                </div>
+
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Our Tomorrow 🚀
+                    </h3>
+
+                    <p>
+
+                        A stronger, smarter,
+                        greener and more
+                        innovative India —
+                        built by us.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+        <!-- =========================
+             FINAL MESSAGE
+        ========================== -->
+
+        <div class="final-message">
+
+
+            <p>
+
+                The freedom fighters
+                imagined a free India.
+
+            </p>
+
+
+
+            <p>
+
+                <strong>
+
+                    Now we have the freedom
+                    to imagine what India
+                    becomes next.
+
+                </strong>
+
+            </p>
+
+
+
+            <div class="jai-hind">
+
+                🇮🇳 JAI HIND 🇮🇳
+
+            </div>
+
+
+
+            <p class="made-for">
+
+                Made with pride for India
+
+            </p>
+
+
+        </div>
+
+
+
+
+        <!-- =========================
+             BACK TO GREETING
+        ========================== -->
+
+        <div class="back-button-container">
+
+            <button
+                type="button"
+                class="back-button"
+                onclick="goBackToGreeting()">
+
+                <span>
+                    ↑
+                </span>
+
+                BACK
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>

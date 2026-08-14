@@ -1,0 +1,510 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #05070d;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: white;
+    border-radius: 50%;
+
+    opacity: 0.5;
+
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.6;
+    }
+
+    80% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.register-container {
+
+    position: relative;
+    z-index: 1;
+
+    width: 470px;
+
+    padding: 45px;
+
+    margin: 30px 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 30, 35, 0.95),
+            rgba(10, 13, 20, 0.96)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 80px rgba(255, 153, 51, 0.08);
+}
+
+
+/* =========================
+   BRAND
+========================= */
+
+.brand {
+
+    text-align: center;
+
+    color: #ff9933;
+
+    font-size: 13px;
+
+    letter-spacing: 7px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+h1 {
+
+    text-align: center;
+
+    font-size: 46px;
+
+    line-height: 1;
+
+    margin-bottom: 18px;
+}
+
+h1 span {
+
+    display: block;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ff9933,
+            #ffffff 50%,
+            #138808
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.subtitle {
+
+    text-align: center;
+
+    color: #999;
+
+    line-height: 1.6;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+label {
+
+    display: block;
+
+    color: #cfcfcf;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+    margin-top: 18px;
+}
+
+input {
+
+    width: 100%;
+
+    height: 58px;
+
+    padding: 0 18px;
+
+    border-radius: 12px;
+
+    border: 1px solid #30343d;
+
+    background: rgba(5, 7, 13, 0.8);
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+input:focus {
+
+    border-color: #ff9933;
+
+    box-shadow:
+        0 0 12px rgba(255, 153, 51, 0.15);
+}
+
+input::placeholder {
+    color: #666;
+}
+
+
+/* =========================
+   CREATE BUTTON
+========================= */
+
+form button {
+
+    width: 100%;
+
+    height: 60px;
+
+    margin-top: 30px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9933,
+            #ffb347
+        );
+
+    color: #080808;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+form button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(255, 153, 51, 0.25);
+}
+
+form button span {
+
+    margin-left: 15px;
+
+    font-size: 20px;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+
+    text-align: center;
+
+    min-height: 22px;
+
+    margin-top: 18px;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   LOGIN LINK
+========================= */
+
+.login-link {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #888;
+}
+
+.login-link a {
+
+    color: #ff9933;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   GUEST BUTTON
+========================= */
+
+.guest-button {
+
+    width: 100%;
+
+    height: 55px;
+
+    margin-top: 25px;
+
+    background: transparent;
+
+    border: 1px solid #138808;
+
+    border-radius: 12px;
+
+    color: #ddd;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.guest-button:hover {
+
+    background: rgba(19, 136, 8, 0.08);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 28px;
+
+    color: #555;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 550px) {
+
+    .register-container {
+
+        width: calc(100% - 30px);
+
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+    /* =========================
+   PASSWORD WRAPPER
+========================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 55px;
+}
+
+
+/* =========================
+   PASSWORD TOGGLE
+========================= */
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #aaa;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+.password-toggle:hover {
+    color: #ff9933;
+}
+
+
+/* =========================
+   PASSWORD STRENGTH
+========================= */
+
+.password-strength {
+    margin-top: 10px;
+}
+
+.strength-bar {
+
+    width: 100%;
+    height: 5px;
+
+    background: #242832;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.strength-bar span {
+
+    display: block;
+
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+#strengthText {
+
+    margin-top: 6px;
+
+    font-size: 12px;
+
+    color: #777;
+}
+
+
+/* =========================
+   PASSWORD MATCH
+========================= */
+
+#passwordMatch {
+
+    min-height: 18px;
+
+    margin-top: 7px;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   LOADING BUTTON
+========================= */
+
+#registerButton.loading {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#registerButton.loading #buttonArrow {
+
+    animation:
+        arrowMove 0.8s infinite;
+}
+
+@keyframes arrowMove {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+}
