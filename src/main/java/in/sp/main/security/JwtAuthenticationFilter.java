@@ -23,6 +23,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
 
+
     public JwtAuthenticationFilter(
             JwtService jwtService,
             UserDetailsService userDetailsService) {
@@ -33,24 +34,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 
     // =====================================
-    // IGNORE PUBLIC RESOURCES
+    // IGNORE PUBLIC REQUESTS
     // =====================================
 
     @Override
     protected boolean shouldNotFilter(
             HttpServletRequest request) {
 
-        String path = request.getServletPath();
+        String path =
+                request.getServletPath();
 
-        return path.startsWith("/css/")
+
+        return path.equals("/")
+                || path.equals("/favicon.ico")
+                || path.endsWith(".html")
+                || path.startsWith("/css/")
                 || path.startsWith("/js/")
                 || path.startsWith("/images/")
                 || path.startsWith("/audio/")
-                || path.equals("/")
-                || path.equals("/favicon.ico")
-                || path.endsWith(".html");
+                || path.startsWith("/api/auth/");
     }
 
+
+    // =====================================
+    // JWT FILTER
+    // =====================================
 
     @Override
     protected void doFilterInternal(
@@ -71,6 +79,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String authHeader =
                 request.getHeader("Authorization");
 
+
         if (authHeader != null &&
                 authHeader.startsWith("Bearer ")) {
 
@@ -89,9 +98,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             for (Cookie cookie :
                     request.getCookies()) {
 
-                if ("jwtToken".equals(cookie.getName())) {
+                if ("jwtToken".equals(
+                        cookie.getName())) {
 
-                    jwtToken = cookie.getValue();
+                    jwtToken =
+                            cookie.getValue();
 
                     break;
                 }
@@ -117,6 +128,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 logger.debug(
                         "Invalid JWT token"
                 );
+
+                jwtToken = null;
+                username = null;
             }
         }
 
@@ -130,38 +144,57 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .getContext()
                         .getAuthentication() == null) {
 
+            try {
 
-            UserDetails userDetails =
-                    userDetailsService
-                            .loadUserByUsername(
-                                    username
+                UserDetails userDetails =
+                        userDetailsService
+                                .loadUserByUsername(
+                                        username
+                                );
+
+
+                if (jwtService.validateToken(
+                        jwtToken,
+                        userDetails.getUsername())) {
+
+
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(
+                                    userDetails,
+                                    null,
+                                    userDetails.getAuthorities()
                             );
 
 
-            if (jwtService.validateToken(
-                    jwtToken,
-                    userDetails.getUsername())) {
+                    authentication.setDetails(
+                            new WebAuthenticationDetailsSource()
+                                    .buildDetails(request)
+                    );
 
 
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(
-                                userDetails,
-                                null,
-                                userDetails.getAuthorities()
-                        );
+                    SecurityContextHolder
+                            .getContext()
+                            .setAuthentication(
+                                    authentication
+                            );
+                }
 
 
-                authentication.setDetails(
-                        new WebAuthenticationDetailsSource()
-                                .buildDetails(request)
+            } catch (Exception ex) {
+
+                /*
+                 * User may have been deleted
+                 * or JWT may be invalid.
+                 *
+                 * Do not crash the request.
+                 */
+
+                logger.debug(
+                        "Could not authenticate JWT user"
                 );
 
-
                 SecurityContextHolder
-                        .getContext()
-                        .setAuthentication(
-                                authentication
-                        );
+                        .clearContext();
             }
         }
 
