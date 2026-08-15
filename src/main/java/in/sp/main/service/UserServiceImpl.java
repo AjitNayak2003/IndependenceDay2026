@@ -85,13 +85,11 @@ public class UserServiceImpl implements UserService {
 
 
         // Encrypt password before saving
-
         user.setPassword(
                 passwordEncoder.encode(
                         request.getPassword()
                 )
         );
-
 
         user.setRole("USER");
 
@@ -108,15 +106,27 @@ public class UserServiceImpl implements UserService {
         // SEND WELCOME EMAIL
         // =========================
 
-        emailService.sendWelcomeEmail(
-                savedUser.getEmail(),
-                savedUser.getUsername()
-        );
+        try {
+
+            emailService.sendWelcomeEmail(
+                    savedUser.getEmail(),
+                    savedUser.getUsername()
+            );
+
+        } catch (Exception e) {
+
+            // Registration should still succeed
+            // even if email delivery fails.
+
+            System.out.println(
+                    "Welcome email could not be sent: "
+                            + e.getMessage()
+            );
+        }
 
 
         return savedUser;
     }
-
 
 
     // =========================
@@ -127,11 +137,14 @@ public class UserServiceImpl implements UserService {
     public LoginResponse loginUser(
             LoginRequest request) {
 
+        String email =
+                request.getEmail()
+                        .trim()
+                        .toLowerCase();
+
         User user =
                 userRepository
-                        .findByEmail(
-                                request.getEmail()
-                        )
+                        .findByEmail(email)
                         .orElseThrow(() ->
                                 new RuntimeException(
                                         "Invalid email or password"
@@ -152,7 +165,9 @@ public class UserServiceImpl implements UserService {
         }
 
 
-        // Generate JWT
+        // =========================
+        // GENERATE JWT
+        // =========================
 
         String token =
                 jwtService.generateToken(
@@ -162,7 +177,6 @@ public class UserServiceImpl implements UserService {
 
         return new LoginResponse(token);
     }
-
 
 
     // =========================
@@ -183,7 +197,6 @@ public class UserServiceImpl implements UserService {
     }
 
 
-
     // =========================
     // DELETE USER
     // =========================
@@ -200,7 +213,6 @@ public class UserServiceImpl implements UserService {
                                                 + id
                                 )
                         );
-
 
         userRepository.delete(user);
     }
